@@ -1,0 +1,92 @@
+.TH HSH 1 "December 2026" "holbertonschool-simple_shell" "User Commands"
+.SH NAME
+hsh \- simple UNIX command interpreter
+.SH SYNOPSIS
+.B ./hsh
+.br
+.B echo "command" | ./hsh
+.SH DESCRIPTION
+.B hsh
+is a simple UNIX command interpreter written in C. It reads commands from the
+standard input, searches for the matching program, runs it in a child process,
+and waits for it to finish before reading the next command.
+.PP
+Its output and error messages follow
+.BR sh (1).
+The only difference is that error messages begin with the name used to invoke
+.BR hsh .
+.SH INVOCATION
+.B hsh
+works in two modes.
+.TP
+.B Interactive mode
+When the standard input is a terminal, the shell prints the prompt
+.B ($)
+before each command. It stops when it receives
+.B exit
+or end-of-file (Ctrl+D).
+.TP
+.B Non-interactive mode
+When the standard input is not a terminal, for example a pipe or a file, the
+shell prints no prompt. It executes each line, then exits at end-of-file.
+.SH COMMAND EXECUTION
+Each input line is split into words separated by spaces. The first word is the
+command and the other words are its arguments.
+.PP
+If the command contains a slash, it is used as a path. Otherwise the shell
+searches each directory listed in the
+.B PATH
+environment variable, in order, and runs the first executable file found.
+.PP
+If the command is not found, the shell prints an error message on the standard
+error and continues with the next line.
+.SH BUILT-IN COMMANDS
+.TP
+.B exit
+Exit the shell.
+.TP
+.B env
+Print the current environment, one variable per line.
+.SH ENVIRONMENT
+.TP
+.B PATH
+List of directories, separated by colons, searched for commands that are not
+given with a path.
+.PP
+The environment of the shell is passed to every program it runs.
+.SH EXIT STATUS
+The shell returns the exit status of the last command it executed.
+.SH EXAMPLES
+Interactive mode:
+.PP
+.nf
+$ ./hsh
+($) /bin/ls
+hsh  main.c  README.md
+($) ls \-l /tmp
+($) exit
+$
+.fi
+.PP
+Non-interactive mode:
+.PP
+.nf
+$ echo "/bin/ls" | ./hsh
+hsh  main.c  README.md
+.fi
+.PP
+Command not found:
+.PP
+.nf
+$ echo "qwerty" | ./hsh
+\&./hsh: 1: qwerty: not found
+.fi
+.SH BUGS
+No known bugs.
+.SH AUTHORS
+Hessa Alturiqi and Maryam.
+.SH SEE ALSO
+.BR sh (1),
+.BR execve (2),
+.BR fork (2),
+.BR wait (2)
