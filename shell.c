@@ -1,30 +1,20 @@
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <unistd.h>
-#include <sys/types.h>
-#include <sys/wait.h>
-#include <string.h>
-#include <errno.h>
-extern char **environ;
+#include "main.h"
 
 /**
  * main - Simple UNIX command line interpreter
+ * @ac: number of arguments
+ * @av: array of arguments
  *
- * Return: 0 on success
+ * Return: exit status of the last executed command
  */
-int main(void)
+int main(int ac, char **av)
 {
-	char *line = NULL;
+	char *line = NULL, **args;
 	size_t len = 0;
-	ssize_t nread;
-	char *args[64];
-	char *token;
-	pid_t pid;
-	int status;
+	int status = 0;
 	int interactive = isatty(STDIN_FILENO);
-	int i;
 
+	(void)ac;
 	while (1)
 	{
 		if (interactive)
@@ -32,55 +22,22 @@ int main(void)
 			printf("#cisfun$ ");
 			fflush(stdout);
 		}
-
-		nread = getline(&line, &len, stdin);
-
-		if (nread == -1)
+		if (getline(&line, &len, stdin) == -1)
 		{
 			if (interactive)
 				printf("\n");
 			break;
 		}
-
-		i = 0;
-		token = strtok(line, " \t\n");
-
-		while (token != NULL && i < 63)
+		args = parse_line(line);
+		if (args == NULL)
 		{
-			args[i] = token;
-			i++;
-			token = strtok(NULL, " \t\n");
-		}
-		args[i] = NULL;
-
-		if (i == 0)
-			continue;
-
-		pid = fork();
-
-		if (pid == -1)
-		{
-			perror("fork");
+			perror(av[0]);
 			continue;
 		}
-
-		if (pid == 0)
-		{
-			execve(args[0], args, environ);
-			perror(args[0]);
-			_exit(127);
-		}
-		else
-		{
-			while (waitpid(pid, &status, 0) == -1)
-			{
-				if (errno != EINTR)
-					break;
-			}
-		}
+		if (args[0] != NULL)
+			status = execute_command(args, av[0]);
+		free(args);
 	}
-
 	free(line);
-	return (0);
+	return (status);
 }
-

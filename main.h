@@ -1,4 +1,3 @@
-
 #ifndef MAIN_H
 #define MAIN_H
 
@@ -12,7 +11,7 @@
 
 extern char **environ;
 
-int execute_command(char **args);
+int execute_command(char **args, char *prog);
 char **parse_line(char *line);
 
-#endif
+#endif /* MAIN_H */
