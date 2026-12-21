@@ -75,7 +75,7 @@ char *find_command(char *command)
 {
 	if (strchr(command, '/') != NULL)
 	{
-		if (access(command, X_OK) == 0)
+		if (access(command, F_OK) == 0)
 			return (strdup(command));
 		return (NULL);
 	}
