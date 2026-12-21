@@ -13,5 +13,7 @@ extern char **environ;
 
 int execute_command(char **args, char *prog);
 char **parse_line(char *line);
-
+char *find_command(char *command);
+char *build_path(char *dir, char *command);
+char *search_path(char *command);
 #endif /* MAIN_H */

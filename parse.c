@@ -17,8 +17,7 @@ char **parse_line(char *line)
 		return (NULL);
 	token = strtok(line, " \t\n");
 	while (token != NULL)
-	{
-		args[i] = token;
+	{		args[i] = token;
 		i++;
 		token = strtok(NULL, " \t\n");
 	}
