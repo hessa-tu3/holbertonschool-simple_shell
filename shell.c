@@ -34,6 +34,11 @@ int main(int ac, char **av)
 			perror(av[0]);
 			continue;
 		}
+		if (args[0] != NULL && strcmp(args[0], "exit") == 0)
+		{
+			free(args);
+			break;
+		}
 		if (args[0] != NULL)
 			status = execute_command(args, av[0]);
 		free(args);
