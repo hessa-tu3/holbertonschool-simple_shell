@@ -1,4 +1,3 @@
-
 #include "main.h"
 
 /**
@@ -17,8 +16,25 @@ char *build_path(char *dir, char *command)
 	full_path = malloc(len);
 	if (full_path == NULL)
 		return (NULL);
-	snprintf(full_path, len, "%s/%s", dir, command);
+	sprintf(full_path, "%s/%s", dir, command);
 	return (full_path);
+}
+
+/**
+ * get_path_env - finds the value of PATH in the environment
+ *
+ * Return: the value of PATH, or NULL if PATH is not set
+ */
+static char *get_path_env(void)
+{
+	int i;
+
+	for (i = 0; environ[i] != NULL; i++)
+	{
+		if (strncmp(environ[i], "PATH=", 5) == 0)
+			return (environ[i] + 5);
+	}
+	return (NULL);
 }
 
 /**
@@ -32,7 +48,7 @@ char *search_path(char *command)
 	char *path, *copy, *dir, *full_path;
 	char *start, *end;
 
-	path = getenv("PATH");
+	path = get_path_env();
 	if (path == NULL)
 		return (NULL);
 	copy = strdup(path);
