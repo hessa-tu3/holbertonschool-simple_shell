@@ -13,6 +13,7 @@ extern char **environ;
 
 int execute_command(char **args, char *prog, unsigned int count);
 char **parse_line(char *line);
+int handle_builtin(char **args, int *status);
 char *find_command(char *command);
 char *build_path(char *dir, char *command);
 char *search_path(char *command);

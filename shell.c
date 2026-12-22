@@ -12,7 +12,7 @@ int main(int ac, char **av)
 	char *line = NULL, **args;
 	size_t len = 0;
 	unsigned int count = 0;
-	int status = 0;
+	int status = 0, builtin;
 	int interactive = isatty(STDIN_FILENO);
 
 	(void)ac;
@@ -36,14 +36,12 @@ int main(int ac, char **av)
 			perror(av[0]);
 			continue;
 		}
-		if (args[0] != NULL && strcmp(args[0], "exit") == 0)
-		{
-			free(args);
-			break;
-		}
-		if (args[0] != NULL)
+		builtin = handle_builtin(args, &status);
+		if (builtin == 0)
 			status = execute_command(args, av[0], count);
 		free(args);
+		if (builtin == 2)
+			break;
 	}
 	free(line);
 	return (status);
