@@ -11,6 +11,7 @@ int main(int ac, char **av)
 {
 	char *line = NULL, **args;
 	size_t len = 0;
+	unsigned int count = 0;
 	int status = 0;
 	int interactive = isatty(STDIN_FILENO);
 
@@ -28,6 +29,7 @@ int main(int ac, char **av)
 				printf("\n");
 			break;
 		}
+		count++;
 		args = parse_line(line);
 		if (args == NULL)
 		{
@@ -40,7 +42,7 @@ int main(int ac, char **av)
 			break;
 		}
 		if (args[0] != NULL)
-			status = execute_command(args, av[0]);
+			status = execute_command(args, av[0], count);
 		free(args);
 	}
 	free(line);

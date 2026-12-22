@@ -102,10 +102,11 @@ char *find_command(char *command)
  * execute_command - runs a command in a child process
  * @args: NULL-terminated array of arguments
  * @prog: name of the shell
+ * @count: number of the current input line
  *
  * Return: exit status of command, or 127 if not found
  */
-int execute_command(char **args, char *prog)
+int execute_command(char **args, char *prog, unsigned int count)
 {
 	pid_t pid;
 	int status = 0;
@@ -114,7 +115,7 @@ int execute_command(char **args, char *prog)
 	command = find_command(args[0]);
 	if (command == NULL)
 	{
-		fprintf(stderr, "%s: %s: not found\n", prog, args[0]);
+		fprintf(stderr, "%s: %u: %s: not found\n", prog, count, args[0]);
 		return (127);
 	}
 	pid = fork();
